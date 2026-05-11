@@ -316,7 +316,7 @@ build_offsec() {
         log_info "=== Building berserkarch-offsec ==="
         rm -rf "${BUILDDIR}"
         build_rootfs "berserkarch-offsec" \
-                "base berserk-keyring blackarch-keyring chaotic-keyring berserk-hooks sudo ca-certificates curl git lsb-release nano vim wget jq htop dnsutils nmap python python-pip python-pipx unzip whois go berserk-neofetch exa which neovim gcc make berserk-lazyvim fd fzf ripgrep" \
+                "base berserk-keyring blackarch-keyring chaotic-keyring berserk-hooks sudo ca-certificates curl git lsb-release nano vim wget jq htop dnsutils nmap python python-pip python-pipx unzip whois go berserk-neofetch exa which neovim gcc make berserk-lazyvim fd fzf ripgrep berserk" \
                 "withuser"
         generate_dockerfile "berserkarch-offsec"
         build_docker_image "berserkarch-offsec" "berserkarch/berserkarch:offsec"
