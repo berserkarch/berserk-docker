@@ -327,7 +327,7 @@ build_base_devel() {
         log_info "=== Building berserkarch-base-devel ==="
         rm -rf "${BUILDDIR}"
         build_rootfs "berserkarch-base-devel" \
-                "base base-devel berserk-keyring blackarch-keyring chaotic-keyring vim edk2-shell grub git archiso berserk-hooks berserk-dev-tools" \
+                "base base-devel berserk-keyring blackarch-keyring chaotic-keyring vim edk2-shell grub git archiso berserk-hooks" \
                 ""
         generate_dockerfile "berserkarch-base-devel"
         build_docker_image "berserkarch-base-devel" "berserkarch/berserkarch:base-devel"
