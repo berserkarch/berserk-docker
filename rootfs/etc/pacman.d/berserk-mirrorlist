@@ -17,8 +17,10 @@
 ###     Include = /etc/pacman.d/berserk-mirrorlist
 ######################################################
 
+## Cloudflare R2 (first: fast, no rate limit)
+Server = https://packages.berserkarch.org/$repo/$arch
+
 ## Gitlab
-# Server = https://mirror.b-interactive.com.au/endeavouros/repo/$repo/$arch
 Server = https://gitlab.com/berserkarch/berserk-packages/$repo/-/raw/main/$arch
 
 ## Github
