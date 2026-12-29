@@ -214,12 +214,12 @@ build_rootfs() {
                 rm -f "${BUILDDIR}/root/.zshrc"
 
                 # Install berserk-omz package
-                log_info "Installing berserk-omz package"
-                fakechroot -- fakeroot -- pacman -Sy -r "${BUILDDIR}" \
-                        --noconfirm --dbpath "${BUILDDIR}/var/lib/pacman" \
-                        --config pacman.conf \
-                        --noscriptlet \
-                        --hookdir "${BUILDDIR}/alpm-hooks/usr/share/libalpm/hooks/" berserk-omz
+                #                log_info "Installing berserk-omz package"
+                #                fakechroot -- fakeroot -- pacman -Sy -r "${BUILDDIR}" \
+                #                        --noconfirm --dbpath "${BUILDDIR}/var/lib/pacman" \
+                #                        --config pacman.conf \
+                #                        --noscriptlet \
+                #                        --hookdir "${BUILDDIR}/alpm-hooks/usr/share/libalpm/hooks/" berserk-omz
 
                 # Copy oh-my-zsh configs to root
                 echo "export TERM=xterm-256color" >>"${BUILDDIR}/etc/skel/.zshrc"
