@@ -222,13 +222,13 @@ build_rootfs() {
                 #                        --hookdir "${BUILDDIR}/alpm-hooks/usr/share/libalpm/hooks/" berserk-omz
 
                 # Copy oh-my-zsh configs to root
-                echo "export TERM=xterm-256color" >>"${BUILDDIR}/etc/skel/.zshrc"
-                if [ -d "${BUILDDIR}/etc/skel/.oh-my-zsh" ]; then
-                        cp -r "${BUILDDIR}/etc/skel/.oh-my-zsh" "${BUILDDIR}/root/"
-                fi
-                if [ -f "${BUILDDIR}/etc/skel/.zshrc" ]; then
-                        cp "${BUILDDIR}/etc/skel/.zshrc" "${BUILDDIR}/root/"
-                fi
+                #                echo "export TERM=xterm-256color" >>"${BUILDDIR}/etc/skel/.zshrc"
+                #                if [ -d "${BUILDDIR}/etc/skel/.oh-my-zsh" ]; then
+                #                        cp -r "${BUILDDIR}/etc/skel/.oh-my-zsh" "${BUILDDIR}/root/"
+                #                fi
+                #                if [ -f "${BUILDDIR}/etc/skel/.zshrc" ]; then
+                #                        cp "${BUILDDIR}/etc/skel/.zshrc" "${BUILDDIR}/root/"
+                #                fi
 
                 # Create user account
                 log_info "Creating user account with passwordless sudo"
