@@ -171,6 +171,10 @@ build_rootfs() {
         sed 's|Include = |&rootfs|g' <"${BUILDDIR}/etc/pacman.conf" >pacman.conf
         cp --recursive --preserve=timestamps --backup --suffix=.pacnew rootfs/* "${BUILDDIR}/" 2>/dev/null || log_warn "No rootfs directory found, skipping"
 
+        # Remove zsh configs for preventing berserk-user-config file conflict for zshrc
+        rm -f "${BUILDDIR}/etc/skel/.zshrc"
+        rm -f "${BUILDDIR}/root/.zshrc"
+
         # Install packages
         log_info "Installing packages: $packages"
         fakechroot -- fakeroot -- pacman -Sy -r "${BUILDDIR}" \
@@ -208,10 +212,6 @@ build_rootfs() {
         # Create user if requested
         if [ "$with_user" = "withuser" ]; then
                 log_info "Setting up Oh My Zsh and creating user account"
-
-                # Remove zsh configs before installing oh-my-zsh
-                rm -f "${BUILDDIR}/etc/skel/.zshrc"
-                rm -f "${BUILDDIR}/root/.zshrc"
 
                 # Install berserk-omz package
                 #                log_info "Installing berserk-omz package"
